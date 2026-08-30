@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Declares exactly what AirControlAccessibilityService is allowed to
+    do. Scoped tightly on purpose:
+      - typeWindowStateChanged/typeViewScrolled: lets us know what kind
+        of screen is active (used only for CLICK vs PLAY_PAUSE choice).
+      - canPerformGestures: lets us dispatch scroll/swipe/back/home
+        gestures system-wide, which is the entire reason this service
+        exists.
+    We do NOT request canRetrieveWindowContent broadly, canRecordAudio,
+    or any accessibility flags beyond what gesture dispatch needs.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeViewScrolled"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="100" />

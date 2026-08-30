@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        AirControl permissions — kept to the genuine minimum:
+
+        INTERNET / ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE
+            Needed to open a WebSocket connection to the laptop over
+            the local Wi-Fi network. AirControl never uses mobile
+            data and never talks to any server outside your LAN.
+
+        CAMERA
+            Needed ONLY to scan the pairing QR code shown on the
+            laptop. Not used for anything else, and can be denied —
+            you can still enter the IP/port/code manually.
+
+        No location, contacts, storage, microphone, or SMS
+        permissions are requested — AirControl needs none of them.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AirControl"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Accessibility Service — required for AirControl to translate
+            commands like SCROLL_UP/DOWN, BACK, and HOME into real
+            system-wide gestures on the phone (the same mechanism
+            screen readers and other assistive apps use). It is OFF
+            by default: the user must explicitly enable it in
+            Settings > Accessibility, and can disable it at any time.
+            See PermissionsExplainer.kt for the in-app explanation
+            shown before we deep-link to that settings screen.
+        -->
+        <service
+            android:name=".service.AirControlAccessibilityService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+    </application>
+</manifest>

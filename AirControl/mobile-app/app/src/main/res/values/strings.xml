@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AirControl</string>
+    <string name="status_disconnected">Laptop: 🔴 Disconnected</string>
+    <string name="status_connected">Laptop: 🟢 Connected</string>
+    <string name="btn_connect">CONNECT</string>
+    <string name="btn_disconnect">DISCONNECT</string>
+    <string name="btn_scan_qr">SCAN QR CODE</string>
+    <string name="hint_ip">Laptop IP address</string>
+    <string name="hint_port">Port</string>
+    <string name="hint_code">Pairing code</string>
+    <string name="label_last_command">Last Command:</string>
+    <string name="label_confidence">Confidence:</string>
+    <string name="accessibility_service_description">
+        AirControl uses this Accessibility Service ONLY to perform scroll,
+        swipe, back, and home actions that arrive from your laptop over
+        your local Wi-Fi network, when you make hand gestures in front of
+        the AirControl webcam app. It does not read screen content, does
+        not record anything, and performs no action unless you are
+        actively connected to your own laptop\'s AirControl session. You
+        can turn this off at any time in Settings > Accessibility.
+    </string>
+    <string name="permission_rationale_title">Why AirControl needs Accessibility access</string>
+    <string name="permission_rationale_body">
+        Android does not allow a normal app to scroll, swipe, or go back
+        on your behalf — that capability is reserved for Accessibility
+        Services, the same mechanism screen readers use. Enabling it lets
+        AirControl turn your laptop\'s hand gestures into real actions on
+        this phone. It only acts while AirControl is connected to your
+        laptop, and you can disable it any time in Settings.
+    </string>
+    <string name="btn_open_settings">OPEN ACCESSIBILITY SETTINGS</string>
+    <string name="btn_not_now">NOT NOW</string>
+</resources>
